@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NIGHTWIRE — Kaido District</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #05030a; color: #e8f6ff;
+    font-family: "Cascadia Mono", "Consolas", ui-monospace, monospace; }
+  canvas { display: block; }
+  #hud { position: fixed; inset: 0; pointer-events: none; }
+  .panel { position: absolute; padding: 10px 14px; background: rgba(5, 3, 15, .55);
+    border: 1px solid rgba(0, 240, 255, .45); box-shadow: 0 0 18px rgba(0, 240, 255, .25) inset;
+    letter-spacing: .12em; text-transform: uppercase; font-size: 13px; }
+  #stats { top: 18px; left: 18px; }
+  #stats b { color: #00f0ff; font-size: 20px; }
+  #mode { top: 18px; right: 18px; color: #ff3ea5; border-color: rgba(255, 62, 165, .5); }
+  #prompt { bottom: 90px; left: 50%; transform: translateX(-50%); display: none; color: #fff2a8;
+    border-color: rgba(255, 230, 80, .6); }
+  #help { bottom: 18px; left: 18px; font-size: 11px; opacity: .75; line-height: 1.6; }
+  #speed { bottom: 18px; right: 18px; display: none; }
+  #speed b { font-size: 26px; color: #ff3ea5; }
+  #toast { top: 40%; left: 50%; transform: translate(-50%, -50%); display: none; font-size: 22px;
+    color: #00f0ff; text-align: center; }
+  #nav { top: 18px; left: 50%; transform: translateX(-50%); color: #00f0ff; font-size: 14px; }
+  #arrow { display: inline-block; transition: transform .1s linear; text-shadow: 0 0 8px #00f0ff; }
+  #crosshair { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+    border-radius: 50%; background: rgba(0, 240, 255, .8); box-shadow: 0 0 8px #00f0ff; }
+  #start { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; background: radial-gradient(ellipse at center, rgba(40, 0, 60, .75), rgba(0, 0, 0, .95));
+    cursor: pointer; z-index: 10; text-align: center; }
+  #start h1 { font-size: 72px; margin: 0; letter-spacing: .3em; color: #fff;
+    text-shadow: 0 0 12px #ff3ea5, 0 0 40px #ff3ea5, 3px 0 0 #00f0ff; }
+  #start h2 { font-weight: normal; letter-spacing: .5em; color: #00f0ff; margin: 8px 0 40px; font-size: 16px; }
+  #start p { opacity: .8; letter-spacing: .15em; font-size: 13px; line-height: 1.9; }
+  #start .go { margin-top: 30px; padding: 12px 30px; border: 1px solid #ff3ea5; color: #ff3ea5;
+    letter-spacing: .4em; animation: pulse 1.6s infinite; }
+  #loading { margin-top: 20px; color: #888; font-size: 12px; letter-spacing: .2em; }
+  @keyframes pulse { 50% { box-shadow: 0 0 24px #ff3ea5; } }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "./node_modules/three/build/three.module.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="start">
+  <h1>NIGHTWIRE</h1>
+  <h2>KAIDO DISTRICT · 2089</h2>
+  <p>Recover the 10 stolen data shards scattered across the district.<br>
+     Some are on the streets. Some are on rooftops — steal a hover car.</p>
+  <div class="go">CLICK TO JACK IN</div>
+  <div id="loading">LOADING ASSETS…</div>
+</div>
+<div id="hud">
+  <div id="crosshair"></div>
+  <div id="stats" class="panel">Shards <b id="shards">0/10</b> &nbsp; Time <b id="time">0:00</b></div>
+  <div id="mode" class="panel">On foot</div>
+  <div id="prompt" class="panel"></div>
+  <div id="speed" class="panel"><b id="kmh">0</b> km/h · alt <span id="alt">0</span>m</div>
+  <div id="toast" class="panel"></div>
+  <div id="nav" class="panel"><span id="arrow">▲</span> <span id="dist">—</span></div>
+  <div id="help" class="panel">
+    WASD move · Mouse look · Shift sprint · Space jump · E enter/exit car<br>
+    Car: W/S throttle · A/D steer · Space up · C down · Shift boost · M mute
+  </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
