@@ -1,9 +1,10 @@
 # NIGHTWIRE: Kaido District
 
-A cyberpunk browser game built with three.js. Play it at https://nightwire.beached.dev
+A rain-soaked open-city cyberpunk sandbox for Windows, built with Godot 4.7.
 
-Click to start. WASD moves, the mouse looks, Shift sprints, Space jumps and E steals or exits a hover car. Collect the 10 data shards; some are on rooftops.
+**Download:** https://nightwire.beached.dev or the [latest release](https://github.com/TomSomerville/nightwire/releases/latest).
 
-Run it locally with `python -m http.server 8765` in this folder, then open http://localhost:8765.
+Unzip, then run `NIGHTWIRE/NIGHTWIRE.exe` (keep `NIGHTWIRE.pck` next to it). Needs Windows 10/11 x64 and a DirectX 12 GPU.
 
-`node_modules/three` is committed on purpose: the page loads three.js from it through an import map, so there is no build step.
+This repo hosts the download page (GitHub Pages, `index.html` + `img/`). Game builds are attached to [GitHub Releases](https://github.com/TomSomerville/nightwire/releases).
+The original three.js browser version is kept at the `web-v1` tag.
